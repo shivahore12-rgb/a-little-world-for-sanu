@@ -1,39 +1,31 @@
-@keyframes float {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-12px);
-    }
-}
+const opening = document.getElementById("opening");
+const mainContent = document.getElementById("main-content");
 
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
+document.getElementById("openBtn").addEventListener("click", () => {
+    opening.style.display = "none";
+    mainContent.classList.remove("hidden");
 
-/* Phone layout */
-@media (max-width: 600px) {
-    .letter-card {
-        padding: 22px;
-    }
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
 
-    #love-letter {
-        font-size: 13px;
-        line-height: 2;
-    }
+document.getElementById("surpriseBtn").addEventListener("click", () => {
+    const secret = document.getElementById("secret");
+    secret.classList.remove("hidden");
 
-    .section {
-        padding: 65px 16px;
-    }
+    document.getElementById("surpriseBtn").textContent =
+        "You are my favourite person ❤️";
 
-    h2 {
-        font-size: 37px;
-    }
-}
+    document.getElementById("surpriseBtn").disabled = true;
+});
+
+document.getElementById("loveBtn").addEventListener("click", () => {
+    document.getElementById("loveMessage").classList.remove("hidden");
+
+    document.getElementById("loveBtn").textContent =
+        "You are loved endlessly ❤️";
+
+    document.getElementById("loveBtn").disabled = true;
+});
